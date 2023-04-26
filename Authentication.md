@@ -1,3 +1,5 @@
+# Authentication Context
+
 # Admin Authentication
 
 ## Authentication Flows
@@ -41,4 +43,22 @@ sequenceDiagram
 11. Authenticating user.
 12. Authentication successful, user redirected to admin view.
 
-## Protected Routes
+## Protected Components
+
+The React Higher-Order Components (HOCs) pattern is utilized for protecting admin only components from general access. In principal, it works by passing the protected component as an argument to the HOC which in turn extends the protected component with authentication logic.
+
+```JSX
+// HOC with authentication logic
+const withRouteGuard = (ProtectedComponent) => (props) => {
+  // Authentication logic
+  return <ProtectedComponent {...props}/>
+}
+
+const adminComponent = (props) => {
+  return <h1>Content Not Meant for General Access</h1>
+}
+
+export default protectedRoute = withRouteGuard(adminComponent)
+```
+
+> ⚠️ Components intended to be accessed only by authorized users needs to be passed as an argument to the [`withRouteGuard`](https://github.com/taleldayekh/talel.io-frontend/blob/develop/HOCs/withRouteGuard.tsx) HOC. This concerns all components for the admin routes in the app pages directory.
